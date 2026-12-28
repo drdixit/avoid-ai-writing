@@ -55,6 +55,6 @@ assert.deepStrictEqual(fs.readdirSync(tmp), [], 'expected no measurement to star
 // The valid flags still get as far as starting Vale.
 const docs = run(['--docs', '--json']);
 assert.notStrictEqual(docs.status, 0, '--docs --json: expected a failure without Vale');
-assert.match(docs.stderr, /ENOENT/, '--docs --json: expected the failure to be the missing Vale binary');
+assert.ok(docs.stderr.includes(`${noVale} ENOENT`), `--docs --json: expected the failure to be the missing Vale binary, stderr: ${docs.stderr}`);
 
 console.log('vale-measure cli: ok');
